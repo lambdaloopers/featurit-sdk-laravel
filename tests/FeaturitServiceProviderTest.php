@@ -56,6 +56,15 @@ class FeaturitServiceProviderTest extends TestCase
         $this->assertEquals("ADMIN", Featurit::getUserContext()->getCustomAttribute("role"));
     }
 
+    public function test_api_url_is_passed_to_the_sdk()
+    {
+        config(['featurit.api_url' => 'not-a-url']);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->app->make('featurit');
+    }
+
     public function test_service_name_is_provided()
     {
         $this->assertArrayHasKey('featurit', $this->app->getBindings());

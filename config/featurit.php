@@ -3,6 +3,7 @@
 return [
     'tenant_identifier' => env('FEATURIT_TENANT_IDENTIFIER', ''),
     'environment_key' => env('FEATURIT_ENVIRONMENT_KEY', ''),
+    'api_url' => env('FEATURIT_API_URL'),
     'enable_analytics' => env('FEATURIT_ENABLE_ANALYTICS', false),
     'enable_tracking' => env('FEATURIT_ENABLE_TRACKING', false),
     'cache_ttl_minutes' => env('FEATURIT_CACHE_TTL_MINUTES', 5),

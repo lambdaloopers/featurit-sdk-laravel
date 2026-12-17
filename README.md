@@ -42,6 +42,18 @@ like the default FeaturitUserContextProvider, use the following command:
 
 `php artisan vendor:publish --provider="Featurit\Client\Laravel\FeaturitServiceProvider"`
 
+### Custom API URL (Relay Proxy)
+
+By default the SDK talks to `https://FEATURIT_TENANT_IDENTIFIER.featurit.com/api/v1`.
+To use a relay proxy, set its URL in your `.env` file. The URL must include the API version path:
+
+```
+FEATURIT_API_URL=https://relay.example.com/api/v1
+```
+
+If `FEATURIT_API_URL` is not set or is empty, the default FeaturIT URL is used.
+The URL must be an absolute `http` or `https` URL; otherwise resolving the Featurit client throws an `InvalidArgumentException`.
+
 ### Basic Usage
 
 That's how you would use Featurit in one of your controllers, services, or anywhere inside

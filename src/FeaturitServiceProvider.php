@@ -39,6 +39,7 @@ class FeaturitServiceProvider extends ServiceProvider
             return (new FeaturitBuilder())
                 ->setTenantIdentifier(config('featurit.tenant_identifier'))
                 ->setApiKey(config('featurit.environment_key'))
+                ->setApiUrl(config('featurit.api_url'))
                 ->setIsAnalyticsModuleEnabled(config('featurit.enable_analytics'))
                 ->setIsTrackingModuleEnabled(config('featurit.enable_tracking'))
                 ->setCacheTtlMinutes(config('featurit.cache_ttl_minutes'))
